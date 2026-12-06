@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b66">
+  <meta name="description" content="Cricio: acesso mais simples a orientações sobre serviços públicos usando a voz.">
+  <title>Cricio | Acessibilidade por voz</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Cricio início"><span class="brand-icon">C</span><span><b>CRICIO</b><small>Acessibilidade digital por voz</small></span></a>
+      <span class="demo-tag">PROTÓTIPO ACADÊMICO</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">SERVIÇOS PÚBLICOS MAIS ACESSÍVEIS</p>
+      <h1>Olá! Como podemos ajudar?</h1>
+      <p class="intro">Faça uma pergunta falando ou digitando. O Cricio transforma sua solicitação em uma orientação simples e pode ler a resposta em voz alta.</p>
+
+      <div class="voice-area">
+        <button id="micButton" class="mic-button" type="button" aria-label="Começar a falar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v4m-4 0h8"/></svg>
+        </button>
+        <strong id="voiceStatus" role="status">Toque no microfone para falar</strong>
+        <span class="hint">Se preferir, escreva sua pergunta no campo abaixo.</span>
+      </div>
+
+      <form id="questionForm" class="question-form">
+        <label for="questionInput">O que você gostaria de saber?</label>
+        <div class="input-row">
+          <input id="questionInput" name="question" maxlength="1000" autocomplete="off" placeholder="Ex.: Como faço para emitir minha identidade?">
+          <button id="sendButton" type="submit">Enviar <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+
+      <section id="answerCard" class="answer-card" hidden aria-live="polite">
+        <div class="answer-heading"><span>RESPOSTA DO CRICIO</span><button id="speakButton" class="listen-button" type="button">🔊 Ouvir resposta</button></div>
+        <p id="answerText"></p>
+        <p class="disclaimer">O Cricio é um protótipo acadêmico. As respostas são orientativas e devem ser confirmadas nos canais oficiais do órgão responsável. Não informe CPF, senhas ou outros dados pessoais.</p>
+      </section>
+    </section>
+
+    <section class="examples">
+      <h2>Você pode perguntar, por exemplo:</h2>
+      <div class="chips">
+        <button type="button" data-question="Quais documentos geralmente são necessários para emitir a identidade?">Documentos para identidade</button>
+        <button type="button" data-question="Como encontro informações sobre o IPTU?">Informações sobre IPTU</button>
+        <button type="button" data-question="Como encontro um local de atendimento público?">Encontrar atendimento</button>
+      </div>
+    </section>
+    <footer>Desenvolvido pela equipe Cricio · Projeto CORETO</footer>
+  </main>
+  <script src="/src/app.js" defer></script>
+</body>
+</html>

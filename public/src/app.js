@@ -6,9 +6,15 @@ const answerCard = document.querySelector("#answerCard");
 const answerText = document.querySelector("#answerText");
 const sendButton = document.querySelector("#sendButton");
 
+let latest = 0;
+let pending;
+
 async function ask(question) {
   const clean = question.trim();
   if (!clean) return;
+  const sequence = ++latest;
+  pending?.abort();
+  pending = new AbortController();
   answerCard.hidden = false;
   answerText.textContent = "Estou consultando as informações para responder...";
   sendButton.disabled = true;
@@ -17,16 +23,20 @@ async function ask(question) {
   try {
     const response = await fetch("/.netlify/functions/assist", {
       method: "POST",
+      signal: pending.signal,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: clean })
     });
     const data = await response.json().catch(() => ({}));
+    if (sequence !== latest) return;
     if (!response.ok) throw new Error(data.error || "Não foi possível obter uma resposta agora.");
+    if (!data?.answer?.trim()) throw new Error("Resposta vazia. Tente novamente.");
     answerText.textContent = data.answer;
   } catch (error) {
+    if (sequence !== latest) return;
     answerText.textContent = error.message || "Ocorreu um erro. Tente novamente em instantes.";
   } finally {
-    sendButton.disabled = false;
+    if (sequence === latest) sendButton.disabled = false;
   }
 }
 

@@ -28,7 +28,7 @@ export default async (request) => {
     return Response.json({ error: "Não foi possível ler a pergunta enviada." }, { status: 400 });
   }
 
-  const question = typeof body.question === "string" ? body.question.trim() : "";
+  const question = typeof body?.question === "string" ? body.question.trim() : "";
   if (!question || question.length > 1000) {
     return Response.json({ error: "Digite uma pergunta com até 1.000 caracteres." }, { status: 400 });
   }
@@ -36,6 +36,7 @@ export default async (request) => {
   try {
     const upstream = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
+      signal: AbortSignal.timeout(15000),
       headers: {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json"
@@ -58,7 +59,7 @@ export default async (request) => {
       .flatMap(item => item.content || [])
       .filter(item => item.type === "output_text")
       .map(item => item.text)
-      .join("\\n")
+      .join("\n")
       .trim();
 
     if (!answer) {
